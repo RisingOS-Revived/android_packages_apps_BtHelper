@@ -133,7 +133,7 @@ class BLEManager(private val context: Context, private val keyStorageManager: Ke
                     )
                     .build()
 
-            scanCallback =
+            val callback =
                 object : ScanCallback() {
                     override fun onScanResult(callbackType: Int, result: ScanResult) {
                         processScanResult(result)
@@ -149,7 +149,8 @@ class BLEManager(private val context: Context, private val keyStorageManager: Ke
                     override fun onScanFailed(errorCode: Int) {}
                 }
 
-            bluetoothLeScanner?.startScan(listOf(scanFilter), scanSettings, scanCallback)
+            scanCallback = callback
+            bluetoothLeScanner?.startScan(listOf(scanFilter), scanSettings, callback)
 
             cleanupHandler.postDelayed(cleanupRunnable, CLEANUP_INTERVAL_MS)
         } catch (t: Throwable) {}
